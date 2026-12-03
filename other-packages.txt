@@ -6,3 +6,4 @@ gh extension install dlvhdr/gh-dash
 ./install-difft.zsh
 curl -fsSL https://pi.dev/install.sh | sh
 ./install-pi-packages.zsh
+npm i -g hunkdiff

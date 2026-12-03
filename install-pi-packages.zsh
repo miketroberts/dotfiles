@@ -1,5 +1,7 @@
 #!/usr/bin/zsh
 
+pi install npm:pi-claude-bridge
+pi install npm:pi-claude-bridge-askclaude
 pi install npm:@juanibiapina/pi-extension-settings
 pi install npm:billion-context-pi
 pi install git:github.com/obra/superpowers
@@ -20,6 +22,9 @@ pi install npm:pi-btw
 pi install git:github.com/davebcn87/pi-autoresearch
 pi install npm:pi-vimmode
 pi install npm:pi-caveman
+pi install npm:pi-adversarial-review
+pi install npm:pi-hunk
+pi install npm:pi-intercom
 
 #pi install npm:@tmustier/pi-raw-paste
 #pi install npm:@juanibiapina/pi-powerbar
