@@ -1,0 +1,38 @@
+# vim: ft=sh
+# ona-scp <src> <dst>
+#   Copy a local file to a selected ona environment via scp.
+#   <src> is a path on the local host, <dst> is the destination path on the
+#   selected ona instance. Presents an fzf picker of ona environments.
+local src="$1" dst="$2"
+
+if [[ -z "$src" || -z "$dst" ]]; then
+  echo "usage: ona-scp <src-local-path> <dst-remote-path>" >&2
+  return 1
+fi
+
+if [[ ! -e "$src" ]]; then
+  echo "ona-scp: source '$src' does not exist" >&2
+  return 1
+fi
+
+local env_id
+env_id=$(ona environment list \
+  | tail -n +2 \
+  | fzf --prompt='Select ona env > ' --height=25% --layout=reverse --border \
+  | awk '{print $1}')
+
+[[ -z "$env_id" ]] && return 1
+
+local host="${env_id}.gitpod.environment"
+local socket="/tmp/onassh-${env_id}.sock"
+
+# Reuse an existing control socket (e.g. from ona-port-forwarding-up) if present.
+local -a scp_cmd
+if ssh -S "$socket" -O check "$host" 2>/dev/null; then
+  scp_cmd=(scp -o "ControlPath=$socket")
+else
+  scp_cmd=(scp)
+fi
+
+echo "Copying '$src' -> ${host}:${dst}"
+"${scp_cmd[@]}" "$src" "${host}:${dst}"
